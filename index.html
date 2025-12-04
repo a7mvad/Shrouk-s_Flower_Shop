@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shrouk's Flower Shop</title>
+
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+  background: linear-gradient(45deg,#ffe6f7,#ffb6e6,#ffd1f0,#ffc8ea);
+  background-size: 400% 400%;
+  animation: gradientFlow 10s ease infinite;
+  color:#333;
+  overflow-x:hidden;
+}
+
+
+@keyframes gradientFlow {
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+
+.fade-up{opacity:0;transform:translateY(60px);transition:1s;}
+.fade-left{opacity:0;transform:translateX(-60px);transition:1s;}
+.fade-right{opacity:0;transform:translateX(60px);transition:1s;}
+.show{opacity:1 !important;transform:translate(0,0) !important;}
+
+
+header{
+  height:100vh;
+  background:url("header.jpg") center/cover fixed;
+  position:relative;
+  display:flex;justify-content:center;align-items:center;
+  text-align:center;color:white;
+}
+header::after{
+  content:"";position:absolute;inset:0;background:rgba(0,0,0,0.5);
+}
+header .content{position:relative;z-index:10;}
+header h1{font-size:65px;margin-bottom:10px;animation:fadeInDown 1.2s;}
+header p{font-size:22px;animation:fadeInUp 1.2s;}
+
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-40px);}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(40px);}}
+
+
+section{padding:80px 12%;text-align:center;}
+section h2{
+  font-size:40px;color:#ff1493;margin-bottom:20px;position:relative;
+}
+section h2::after{
+  content:"";width:120px;height:4px;background:#ff69b4;margin:10px auto;display:block;
+  border-radius:10px;
+}
+
+
+.products-container{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:30px;
+}
+.card{
+  width:280px;background:white;border-radius:15px;overflow:hidden;
+  box-shadow:0 6px 15px rgba(0,0,0,0.15);
+  transition:.4s;opacity:0;
+}
+.card.show{opacity:1;}
+.card:hover{transform:scale(1.05);}
+
+.card img{
+  width:100%;height:200px;object-fit:cover;
+  transition:.4s;
+  cursor:pointer;
+}
+
+
+img.clicked {
+  transform: scale(1.2) rotate(2deg);
+  filter: brightness(1.2) drop-shadow(0 0 20px #ff8acb);
+}
+
+
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+}
+.gallery img{
+  width:100%;height:200px;border-radius:12px;object-fit:cover;
+  transition:.4s;cursor:pointer;
+}
+.gallery img:hover{transform:scale(1.05);}
+
+
+.services-box{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:40px;
+}
+.service{
+  width:280px;padding:20px;background:white;border-radius:15px;
+  box-shadow:0 6px 15px rgba(0,0,0,0.15);transition:.4s;
+}
+.service:hover{transform:translateY(-10px);}
+.service h3{color:#ff69b4;margin-bottom:10px;}
+
+
+.contact p{font-size:18px;margin-bottom:15px;}
+
+
+.whatsapp-btn{
+  position:fixed;bottom:20px;right:20px;
+  background:#25d366;color:white;padding:15px 22px;border-radius:50px;
+  text-decoration:none;font-size:18px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.2);transition:.3s;
+}
+.whatsapp-btn:hover{transform:scale(1.1);}
+
+
+footer{
+  background:#333;color:white;text-align:center;
+  padding:30px;margin-top:60px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="content">
+    <h1>Shrouk’s Flower Shop</h1>
+    <p>Where every petal tells a beautiful story 🌸</p>
+  </div>
+</header>
+
+<section class="about fade-up">
+  <h2>About Us</h2>
+  <p>
+    Welcome to Shrouk’s Flower Shop — your home for beautiful bouquets, elegant arrangements,
+    and premium flowers crafted with love.
+  </p>
+</section>
+
+<section class="products fade-up">
+  <h2>Our Products</h2>
+
+  <div class="products-container">
+
+    <div class="card fade-up">
+      <img src="div1.jpg">
+      <h3>Pink Rose Bouquet</h3>
+      <p>Soft, romantic and perfect for any occasion.</p>
+      <div class="price">$55</div>
+    </div>
+
+    <div class="card fade-up">
+        <img src="div2.jpg">
+        <h3>Luxury Mix Flowers</h3>
+        <p>A premium bouquet for special moments.</p>
+        <div class="price">$66</div>
+      </div>
+  
+      <div class="card fade-up">
+        <img src="div3.jpg">
+        <h3>Purple Tulips</h3>
+        <p>Elegant & stylish tulip arrangement.</p>
+        <div class="price">$77</div>
+      </div>
+  
+    </div>
+  </section>
+  
+  <section class="gallery-sec fade-up">
+    <h2>Gallery</h2>
+  
+    <div class="gallery">
+      <img src="photo1.jpg">
+      <img src="photo2.jpg">
+      <img src="photo3.jpg">
+      <img src="photo4.jpg">
+      <img src="photo5.jpg">
+      <img src="photo6.jpg">
+    </div>
+  
+  </section>
+  
+  <section class="services fade-up">
+    <h2>Our Services</h2>
+  
+    <div class="services-box">
+  
+      <div class="service fade-left">
+        <h3>Event Decoration</h3>
+        <p>We design weddings, engagements, birthdays & more.</p>
+      </div>
+  
+      <div class="service fade-up">
+        <h3>Custom Bouquets</h3>
+        <p>Create your bouquet with your favorite colors & style.</p>
+      </div>
+  
+      <div class="service fade-right">
+        <h3>Same-Day Delivery</h3>
+        <p>Fast delivery anywhere in your city.</p>
+      </div>
+  
+    </div>
+  </section>
+  
+  <section class="contact fade-up">
+    <h2>Contact Us</h2>
+    <p>Email: <b>shroukflowershop@gmail.com</b></p>
+    <p>Phone: <b>+201064810719</b></p>
+  </section>
+  
+  <footer>
+    <p>Made with 💖 by Shrouk Hamada</p>
+  </footer>
+  
+  <a href="https://wa.me/201064810719" class="whatsapp-btn">💬 WhatsApp</a>
+  
+  <script>
+  
+  const elements = document.querySelectorAll(".fade-up, .fade-left, .fade-right, .card");
+  
+  function showOnScroll(){
+    elements.forEach(el=>{
+      const rect = el.getBoundingClientRect().top;
+      if(rect < window.innerHeight - 100){ el.classList.add("show"); }
+    });
+  }
+  window.addEventListener("scroll",showOnScroll);
+  showOnScroll();
+  
+  
+  document.querySelectorAll("img").forEach(img=>{
+    img.addEventListener("click",()=>{
+      img.classList.add("clicked");
+      setTimeout(()=> img.classList.remove("clicked"), 600);
+    });
+  });
+  </script>
+  
+  </body>
+  </html>
